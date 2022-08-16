@@ -1,23 +1,23 @@
 package com.solana
 
-import com.solana.core.Account
+import com.solana.core.HotAccount
 
-class InMemoryAccountStorage: SolanaAccountStorage {
-    private var _account: Account? = null
-    override fun save(account: Account) : Result<Unit> {
-        _account = account
+class InMemoryAccountStorage(private var account: HotAccount? = null) {
+
+    fun save(account: HotAccount) : Result<Unit> {
+        this.account = account
         return Result.success(Unit)
     }
 
-    override fun account(): Result<Account> {
-        if (_account != null){
-            return Result.success(_account!!)
+    fun account(): Result<HotAccount> {
+        if (account != null){
+            return Result.success(account!!)
         }
         return Result.failure(Exception("unauthorized"))
     }
-    
-    override fun clear(): Result<Unit>{
-        _account = null
+
+    fun clear(): Result<Unit>{
+        account = null
         return Result.success(Unit)
     }
 }
